@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamnah Nabeel ✦ My World</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<script>
+function toggleBranch(id){
+    const branch = document.getElementById(id);
+
+    if(branch.classList.contains("show")){
+        branch.classList.remove("show");
+    } else {
+        branch.classList.add("show");
+    }
+}
+</script>
+  </script>
+<style>
+.legacy-tree-section{
+    padding:80px 20px;
+    background:
+    radial-gradient(circle at top,#1a0b2e,#2b1055,#000);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.tree-container{
+    position:relative;
+    min-height:900px;
+}
+
+/* floating particles */
+.particles::before,
+.particles::after{
+    content:"✨ ✨ ✨ ✨";
+    position:absolute;
+    width:100%;
+    animation:floatParticles 10s linear infinite;
+    opacity:0.4;
+}
+
+.particles::after{
+    top:50%;
+    animation-delay:3s;
+}
+
+@keyframes floatParticles{
+    from{
+        transform:translateY(100px);
+    }
+    to{
+        transform:translateY(-400px);
+    }
+}
+
+/* trunk */
+.tree-trunk{
+    margin:50px auto;
+    width:250px;
+    height:auto;
+}
+
+.trunk-node{
+    background:linear-gradient(180deg,#8B4513,#5C2E0E);
+    border-radius:40px;
+    padding:30px;
+    box-shadow:0 0 30px rgba(255,215,0,0.4);
+    animation:pulseGlow 3s infinite;
+}
+
+/* branches */
+.branches{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:50px;
+}
+
+.branch-node{
+    background:linear-gradient(135deg,#9b59b6,#ff6b9d);
+    border-radius:30px;
+    padding:20px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.leaf-node{
+    background:linear-gradient(135deg,#2ecc71,#27ae60);
+    margin:15px auto;
+    padding:15px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.fruit-node{
+    background:linear-gradient(135deg,#ffcc70,#ff8c42);
+    color:#000;
+    margin:10px;
+    padding:12px;
+    border-radius:50px;
+    display:inline-block;
+    animation:fruitBounce 2s infinite;
+}
+
+.family-node:hover,
+.fruit-node:hover{
+    transform:scale(1.08);
+}
+
+/* hidden animation */
+.hidden{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:all .8s ease;
+}
+
+.hidden.show{
+    max-height:5000px;
+    opacity:1;
+}
+
+@keyframes pulseGlow{
+    0%,100%{
+        box-shadow:0 0 20px rgba(255,215,0,.4);
+    }
+    50%{
+        box-shadow:0 0 50px rgba(255,215,0,.8);
+    }
+}
+
+@keyframes fruitBounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+  :root {
+    --pink: #FF6B9D;
+    --pink-light: #FFD6E7;
+    --pink-pale: #FFF0F7;
+    --purple: #9B59B6;
+    --purple-light: #D7BDE2;
+    --purple-pale: #F4ECF7;
+    --mint: #1ABC9C;
+    --mint-light: #A8E6CF;
+    --mint-pale: #EAFAF5;
+    --peach: #FF8C69;
+    --peach-light: #FFDAC1;
+    --yellow: #FFD700;
+    --yellow-light: #FFF8DC;
+    --navy: #1A1A2E;
+    --text-dark: #2C2C54;
+    --text-mid: #4A4A7A;
+    --text-light: #8888AA;
+    --bg: #FFFBFF;
+    --white: #FFFFFF;
+    --shadow-sm: 0 2px 12px rgba(155,89,182,0.12);
+    --shadow-md: 0 8px 30px rgba(155,89,182,0.18);
+    --shadow-lg: 0 20px 60px rgba(155,89,182,0.22);
+    --radius: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255,251,255,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--pink-light);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .nav-tab {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: var(--text-mid);
+    border: 1.5px solid transparent;
+  }
+
+  .nav-tab:hover { background: var(--pink-pale); color: var(--pink); }
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    box-shadow: 0 4px 15px rgba(255,107,157,0.35);
+  }
+
+  /* ── PAGE SECTIONS ── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── PUBLIC CAROUSEL ── */
+  .photo-carousel-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    padding: 3rem 0 2rem;
+  }
+
+  .carousel-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .carousel-title span {
+    background: linear-gradient(135deg, var(--pink), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .carousel-track-wrap {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 0;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1rem;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 0 2rem;
+  }
+
+  .carousel-slide {
+    flex: 0 0 220px;
+    height: 260px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+
+  .carousel-slide:hover {
+    transform: scale(1.05) translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .carousel-slide:hover img { transform: scale(1.08); }
+
+  .carousel-slide-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .photo-icon-big {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    padding: 1.5rem 1rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .carousel-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carousel-btn:hover { background: var(--pink); border-color: var(--pink); }
+
+  .how-to-add {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+    padding-bottom: 1rem;
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  .orb-1 { width: 300px; height: 300px; background: var(--pink); top: -50px; left: -80px; }
+  .orb-2 { width: 250px; height: 250px; background: var(--purple); top: 20px; right: -60px; }
+  .orb-3 { width: 200px; height: 200px; background: var(--mint); bottom: 0; left: 50%; }
+
+  .hero-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink-pale), var(--purple-pale));
+    border: 1.5px solid var(--pink-light);
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.82rem;
+    color: var(--purple);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 .name-gradient {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, #5B86E5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .badge-pink { background: var(--pink-pale); color: var(--pink); border: 1px solid var(--pink-light); }
+  .badge-purple { background: var(--purple-pale); color: var(--purple); border: 1px solid var(--purple-light); }
+  .badge-mint { background: var(--mint-pale); color: var(--mint); border: 1px solid var(--mint-light); }
+  .badge-peach { background: #FFF3ED; color: var(--peach); border: 1px solid var(--peach-light); }
+
+  /* ── SECTION CONTAINERS ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  /* ── PASSION CARDS (Clickable) ── */
+  .passions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 4rem;
+  }
+
+  .passion-card {
+    background: white;
+    border: 1.5px solid var(--pink-light);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+
+  .passion-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--pink-pale), var(--purple-pale));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .passion-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: var(--shadow-md);
+    border-color: var(--pink);
+  }
+
+  .passion-card:hover::before { opacity: 1; }
+
+  .passion-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .passion-card:hover .passion-icon { transform: scale(1.2) rotate(5deg); }
+
+  .passion-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-dark);
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+
+  .passion-desc {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    position: relative;
+  }
+
+  .passion-arrow {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1rem;
+    font-size: 1rem;
+    color: var(--pink);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: all 0.3s ease;
+  }
+
+  .passion-card:hover .passion-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ── FAR FAMILY SECTION (Public) ── */
+  .far-family-section {
+    background: linear-gradient(135deg, #F8F0FF, #FFF0F7);
+    border-radius: var(--radius-xl);
+    padding: 3rem 2rem;
+    margin: 2rem 0 4rem;
+  }
+
+  .far-family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .far-family-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(155,89,182,0.1);
+    transition: all 0.3s ease;
+  }
+
+  .far-family-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .family-photo-upload {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-pale), var(--purple-pale));
+    border: 2px dashed var(--pink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.65rem;
+    color: var(--pink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .family-photo-upload:hover { background: var(--pink-pale); border-style: solid; }
+  .family-photo-upload input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .family-photo-upload img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .far-family-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .far-family-members {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* ── PERSONAL PAGE ── */
+  .password-gate {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--pink-pale) 0%, var(--purple-pale) 50%, #EFF6FF 100%);
+  }
+
+  .password-box {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    border: 1.5px solid var(--pink-light);
+  }
+
+  .lock-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+    box-shadow: 0 8px 20px rgba(255,107,157,0.35);
+  }
+
+  .password-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+
+  .password-box p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .pw-input {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border: 1.5px solid var(--pink-light);
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: inherit;
+    text-align: center;
+    letter-spacing: 0.2em;
+    outline: none;
+    transition: border-color 0.3s ease;
+    color: var(--text-dark);
+    background: var(--pink-pale);
+  }
+
+  .pw-input:focus { border-color: var(--pink); }
+
+  .pw-btn {
+    width: 100%;
+    padding: 0.875rem;
+    margin-top: 1rem;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255,107,157,0.35);
+  }
+
+  .pw-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255,107,157,0.45);
+  }
+
+  .pw-error {
+    color: #E74C3C;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    display: none;
+  }
+
+  .pw-hint {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 1rem;
+  }
+
+  /* ── PERSONAL CONTENT ── */
+  .personal-content { display: none; }
+
+  .personal-hero {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 60%, #0F3460 100%);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .personal-hero::after {
+    content: '✦ ✦ ✦';
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.2);
+    font-size: 0.8rem;
+    letter-spacing: 1rem;
+  }
+
+  .personal-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: white;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .personal-hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--pink), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .personal-hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ── FAMILY CAROUSEL ── */
+  .family-carousel-section {
+    padding: 3rem 0 2rem;
+    background: var(--pink-pale);
+  }
+
+  .family-carousel-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .family-carousel-tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .family-carousel-tabs::-webkit-scrollbar { display: none; }
+
+  .family-tab {
+    flex: 0 0 auto;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--pink-light);
+    background: white;
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .family-tab.active, .family-tab:hover {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(255,107,157,0.3);
+  }
+
+  .family-panel { display: none; }
+  .family-panel.active { display: block; }
+
+  .family-card-big {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1.5px solid var(--pink-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .family-card-big::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+  }
+
+  .family-card-top {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .family-photo-lg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-pale), var(--purple-pale));
+    border: 3px dashed var(--pink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: var(--pink);
+    text-align: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .family-photo-lg:hover { border-style: solid; background: var(--pink-pale); }
+  .family-photo-lg input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .family-photo-lg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .family-card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .family-card-info .relation-tag {
+    display: inline-block;
+    background: var(--pink-pale);
+    color: var(--pink);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--pink-light);
+  }
+
+  .family-card-text {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  .family-card-text p { margin-bottom: 0.75rem; }
+  .family-card-text p:last-child { margin-bottom: 0; }
+
+  .family-members-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .member-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--purple-pale);
+    border: 1px solid var(--purple-light);
+    border-radius: 50px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.82rem;
+    color: var(--purple);
+    font-weight: 500;
+  }
+
+  .member-chip .chip-photo {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--purple-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .member-chip .chip-photo input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .member-chip .chip-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  /* ── BIO SECTION ── */
+  .bio-section {
+    padding: 3rem 0;
+  }
+
+  .info-card {
+    background: white;
+    border: 1.5px solid rgba(155,89,182,0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    transition: all 0.3s ease;
+  }
+
+  .info-card:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--pink-light);
+    transform: translateX(4px);
+  }
+
+  .info-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .info-icon-pink { background: var(--pink-pale); }
+  .info-icon-purple { background: var(--purple-pale); }
+  .info-icon-mint { background: var(--mint-pale); }
+  .info-icon-peach { background: #FFF3ED; }
+
+  .info-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .info-value {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { padding: 3rem 0 4rem; }
+
+  .gallery-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--pink-pale), var(--purple-pale));
+    border: 2px dashed var(--pink-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.78rem;
+    color: var(--pink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item:hover { border-color: var(--pink); background: var(--pink-pale); transform: scale(1.02); }
+  .gallery-item input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--radius) - 2px); }
+  .gallery-item .gallery-add-icon { font-size: 1.8rem; margin-bottom: 0.25rem; }
+
+  /* ── ADD GALLERY BUTTON ── */
+  .add-gallery-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.25rem auto 0;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px dashed var(--pink);
+    background: transparent;
+    border-radius: 50px;
+    color: var(--pink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .add-gallery-btn:hover { background: var(--pink-pale); }
+
+  /* ── PASSION DETAIL PAGE ── */
+  .passion-detail-page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 64px;
+  }
+
+  .passion-detail-page.active { display: block; }
+
+  .passion-hero {
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 1.5px solid var(--pink-light);
+    border-radius: 50px;
+    color: var(--pink);
+    background: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .back-btn:hover { background: var(--pink-pale); }
+
+  .passion-detail-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+  .passion-detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+
+  .passion-detail-body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .passion-detail-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 2rem;
+  }
+
+  .passion-detail-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .fact-card {
+    background: white;
+    border: 1.5px solid var(--pink-light);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .fact-card .fact-emoji { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .fact-card .fact-label { font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.25rem; }
+  .fact-card .fact-value { font-weight: 600; color: var(--text-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+
+  footer span {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav-tabs { gap: 0.25rem; }
+    .nav-tab { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+    .passions-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .page.active .hero-tag,
+  .page.active .hero h1,
+  .page.active .hero-subtitle,
+  .page.active .hero-badges {
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .page.active .hero-tag { animation-delay: 0.1s; }
+  .page.active .hero h1 { animation-delay: 0.2s; }
+  .page.active .hero-subtitle { animation-delay: 0.3s; }
+  .page.active .hero-badges { animation-delay: 0.4s; }
+
+  .passion-card:nth-child(2) { animation-delay: 0.1s; }
+  .passion-card:nth-child(3) { animation-delay: 0.2s; }
+  .passion-card:nth-child(4) { animation-delay: 0.3s; }
+  .passion-card:nth-child(5) { animation-delay: 0.4s; }
+  .passion-card:nth-child(6) { animation-delay: 0.5s; }
+
+  .floating { animation: float 4s ease-in-out infinite; }
+
+  /* ── HOW TO LINK PHOTOS INFO BOX ── */
+  .info-box {
+    background: linear-gradient(135deg, #EFF6FF, #F0FFF4);
+    border: 1.5px solid #93C5FD;
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+    color: #1E40AF;
+    line-height: 1.7;
+  }
+
+  .info-box strong { font-weight: 600; }
+  .info-box code {
+    background: rgba(30,64,175,0.08);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">✦ Hamnah</div>
+  <ul class="nav-tabs">
+    <li class="nav-tab active" onclick="showPage('public')">🌸 Public</li>
+    <li class="nav-tab" onclick="showPage('personal')">🔒 Personal</li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     PUBLIC PAGE
+══════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════
+        FAMILY TREE SECTION
+═══════════════════════════════════════ -->
+<section class="legacy-tree-section">
+  <div class="section-header">
+      <div class="section-label">Our Legacy</div>
+      <h2 class="section-title">Living Heritage Tree 🌳</h2>
+      <p class="tree-subtitle">
+          Click branches to reveal future generations
+      </p>
+  </div>
+
+  <div class="tree-container">
+
+      <!-- Floating particles -->
+      <div class="particles"></div>
+
+      <!-- Tree Trunk -->
+      <div class="tree-trunk" onclick="toggleBranch('mainBranches')">
+          <div class="family-node trunk-node">
+              👑<br>
+              Madanoor Mohammed Ghouse 
+              ❤️ Durgam Fatima
+          </div>
+      </div>
+
+      <!-- Main Branches -->
+      <div class="branches hidden" id="mainBranches">
+
+          <!-- Grand Parent -->
+          <div class="main-branch">
+              <div class="family-node branch-node"
+                   onclick="toggleBranch('grandParentBranch')">
+                  🌙 M Naseema Parveen 
+                  ❤️ Vavoor Md Basha
+              </div>
+
+              <div class="sub-branches hidden" id="grandParentBranch">
+
+                  <div class="family-node leaf-node"
+                       onclick="toggleBranch('nabeelKids')">
+                      👨 Vavoor Nabeel Ahmed
+                  </div>
+
+                  <div class="children hidden" id="nabeelKids">
+                      <div class="fruit-node">🍎 Hamnah Nabeel</div>
+                      <div class="fruit-node">🍎 Hammad Nabeel Vavoor</div>
+                  </div>
+
+                  <div class="family-node leaf-node"
+                       onclick="toggleBranch('nazeefaKids')">
+                      👩 Nazeefa ❤️ Parvez
+                  </div>
+
+                  <div class="children hidden" id="nazeefaKids">
+                      <div class="fruit-node">🍎 ZonaHiba</div>
+                      <div class="fruit-node">🍎 Aazib Saboor</div>
+                      <div class="fruit-node">🍎 Zara Hiba</div>
+                  </div>
+
+                  <div class="family-node leaf-node"
+                       onclick="toggleBranch('nishadKids')">
+                      👨 Nishad Ahmed ❤️ Rehana
+                  </div>
+
+                  <div class="children hidden" id="nishadKids">
+                      <div class="fruit-node">🍎 Sumha Ssameen</div>
+                      <div class="fruit-node">🍎 Rabiha Ayiman</div>
+                      <div class="fruit-node">🍎 Fariha</div>
+                  </div>
+
+                  <div class="family-node leaf-node"
+                       onclick="toggleBranch('naafiKids')">
+                      👨 Mohammed Naafi ❤️ Afra
+                  </div>
+
+                  <div class="children hidden" id="naafiKids">
+                      <div class="fruit-node">🍎 Amra Mehwish</div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Noushad -->
+          <div class="main-branch">
+              <div class="family-node branch-node"
+                   onclick="toggleBranch('noushadKids')">
+                  ⭐ Noushad Ahmed ❤️ Khanita
+              </div>
+
+              <div class="children hidden" id="noushadKids">
+                  <div class="fruit-node">🍎 Zaheen</div>
+                  <div class="fruit-node">🍎 Zeeshan</div>
+                  <div class="fruit-node">🍎 Zuha</div>
+                  <div class="fruit-node">🍎 Zubi</div>
+              </div>
+          </div>
+
+          <!-- Rizwan -->
+          <div class="main-branch">
+              <div class="family-node branch-node"
+                   onclick="toggleBranch('rizwanKids')">
+                  ✨ Rizwan Ahmed ❤️ Shakira
+              </div>
+
+              <div class="children hidden" id="rizwanKids">
+                  <div class="fruit-node">🍎 Afra</div>
+                  <div class="fruit-node">🍎 Faiqua</div>
+                  <div class="fruit-node">🍎 Faliha</div>
+              </div>
+          </div>
+
+          <!-- Sumaiya -->
+          <div class="main-branch">
+              <div class="family-node branch-node"
+                   onclick="toggleBranch('sumaiyaKids')">
+                  🌸 Sumaiya ❤️ Md Ali
+              </div>
+
+              <div class="children hidden" id="sumaiyaKids">
+                  <div class="fruit-node">🍎 Zaib Ahmed</div>
+              </div>
+          </div>
+
+      </div>
+  </div>
+</section>
+<div class="page active" id="page-public">
+
+  <!-- Photo Carousel -->
+  <div class="photo-carousel-section">
+    <h2 class="carousel-title">✦ Photo <span>Carousel</span> ✦</h2>
+    <div class="carousel-track-wrap">
+      <div class="carousel-track" id="publicCarousel">
+        <!-- Slides generated by JS -->
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="slideCarousel('publicCarousel', -1)">&#8592;</button>
+      <button class="carousel-btn" onclick="slideCarousel('publicCarousel', 1)">&#8594;</button>
+    </div>
+    <p class="how-to-add">📷 To add photos: see instructions below the page ↓</p>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="hero-tag">✦ Welcome to My World</div>
+    <h1>Hi, I'm <span class="name-gradient">Hamnah Nabeel</span> 🌸</h1>
+    <p class="hero-subtitle">A dreamer, music lover &amp; future Japanese music producer — born in LA, rooted in India, reaching for Japan 🎌</p>
+    <div class="hero-badges">
+      <span class="badge badge-pink">🎵 J-Pop Enthusiast</span>
+      <span class="badge badge-purple">🇯🇵 Learning Japanese</span>
+      <span class="badge badge-mint">✏️ Artist at Heart</span>
+      <span class="badge badge-peach">✈️ Traveller</span>
+      <span class="badge badge-pink">📚 Story Lover</span>
+    </div>
+  </div>
+
+  <!-- Passions Section -->
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Click to Explore</div>
+      <h2 class="section-title">My Passions ✦</h2>
+    </div>
+
+    <div class="passions-grid">
+      <div class="passion-card" onclick="showPassion('music')">
+        <span class="passion-icon floating">🎵</span>
+        <div class="passion-name">Music Production</div>
+        <div class="passion-desc">My biggest dream</div>
+        <span class="passion-arrow">→</span>
+      </div>
+      <div class="passion-card" onclick="showPassion('jpop')">
+        <span class="passion-icon floating" style="animation-delay:0.5s">🎌</span>
+        <div class="passion-name">J-Pop</div>
+        <div class="passion-desc">Favourite genre</div>
+        <span class="passion-arrow">→</span>
+      </div>
+      <div class="passion-card" onclick="showPassion('japanese')">
+        <span class="passion-icon floating" style="animation-delay:1s">🗾</span>
+        <div class="passion-name">Japanese Language</div>
+        <div class="passion-desc">Currently learning</div>
+        <span class="passion-arrow">→</span>
+      </div>
+      <div class="passion-card" onclick="showPassion('drawing')">
+        <span class="passion-icon floating" style="animation-delay:1.5s">🎨</span>
+        <div class="passion-name">Drawing</div>
+        <div class="passion-desc">Favourite hobby</div>
+        <span class="passion-arrow">→</span>
+      </div>
+      <div class="passion-card" onclick="showPassion('travel')">
+        <span class="passion-icon floating" style="animation-delay:0.25s">✈️</span>
+        <div class="passion-name">Travel</div>
+        <div class="passion-desc">Adventure seeker</div>
+        <span class="passion-arrow">→</span>
+      </div>
+      <div class="passion-card" onclick="showPassion('reading')">
+        <span class="passion-icon floating" style="animation-delay:0.75s">📖</span>
+        <div class="passion-name">Reading Stories</div>
+        <div class="passion-desc">World of imagination</div>
+        <span class="passion-arrow">→</span>
+      </div>
+    </div>
+
+    <!-- Far Family Section -->
+    <div class="far-family-section">
+      <div class="section-header">
+        <div class="section-label">Extended Family</div>
+        <h2 class="section-title">Our Wider Family Circle 🌙</h2>
+      </div>
+
+      <div class="far-family-grid">
+        <!-- Grand Aunty -->
+        <div class="far-family-card">
+          <div class="family-photo-upload" onclick="triggerUpload(this)">
+            <div class="photo-icon-big">📷</div>
+            <span>Upload Photo</span>
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+          </div>
+          <div class="far-family-name">Grand Aunty Sumaiya</div>
+          <div class="far-family-members">A beloved figure in our extended family 💛</div>
+        </div>
+
+        <!-- Grand Big Uncle -->
+        <div class="far-family-card">
+          <div class="family-photo-upload" onclick="triggerUpload(this)">
+            <div class="photo-icon-big">📷</div>
+            <span>Upload Photo</span>
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+          </div>
+          <div class="far-family-name">Grand Big Uncle Noushad</div>
+          <div class="far-family-members">
+            <strong>Khanita Mami</strong><br>
+            Zaheen &amp; Zeeshan Chacha
+          </div>
+        </div>
+
+        <!-- Grand Small Uncle -->
+        <div class="far-family-card">
+          <div class="family-photo-upload" onclick="triggerUpload(this)">
+            <div class="photo-icon-big">📷</div>
+            <span>Upload Photo</span>
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+          </div>
+          <div class="far-family-name">Grand Small Uncle Rizwan</div>
+          <div class="far-family-members">
+            <strong>Shakira Mami</strong><br>
+            Afra · Faiqua · Faliha Didi
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Public Gallery -->
+    <div class="gallery-section">
+      <div class="section-header">
+        <div class="section-label">Public Gallery</div>
+        <h2 class="section-title">My Memories ✦</h2>
+        <p class="gallery-subtitle">Click any frame to upload a photo</p>
+      </div>
+      <div class="gallery-grid" id="publicGallery">
+        <!-- generated by JS -->
+      </div>
+      <div style="text-align:center;margin-top:1.25rem;">
+        <button class="add-gallery-btn" onclick="addGalleryItem('publicGallery')">＋ Add Photo</button>
+      </div>
+    </div>
+
+    <!-- How to Add Photos Info -->
+    <div class="info-box">
+      <strong>📷 How to Add Photos to the Carousel &amp; Gallery:</strong><br><br>
+      <strong>Option 1 – Upload directly:</strong> Click any photo frame / gallery slot on this page and select an image from your device. Photos will appear instantly (they are stored in your browser session).<br><br>
+      <strong>Option 2 – Use photo links:</strong> In the HTML file, find the carousel section and replace the placeholder slides with <code>&lt;img src="YOUR_IMAGE_URL"&gt;</code> tags. You can use Google Photos shared links, Imgur, or any image hosting URL.<br><br>
+      <strong>Option 3 – Host the site:</strong> Place your photos in a folder next to the HTML file and use relative paths like <code>src="photos/my-photo.jpg"</code>.<br><br>
+      💡 For permanent storage, host on <strong>GitHub Pages</strong> or <strong>Netlify</strong> with your images in the repo.
+    </div>
+  </div>
+
+</div><!-- end public page -->
+
+<!-- ══════════════════════════════════════════════
+     PERSONAL PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-personal">
+
+  <!-- PASSWORD GATE -->
+  <div class="password-gate" id="passwordGate">
+    <div class="password-box">
+      <div class="lock-icon">🔒</div>
+      <h2>Private Space</h2>
+      <p>This section contains Hamnah's personal details and family memories. Please enter the password to continue.</p>
+      <input class="pw-input" type="password" id="pwInput" placeholder="••••••••" onkeypress="if(event.key==='Enter') checkPassword()">
+      <p class="pw-error" id="pwError">❌ Incorrect password. Try again!</p>
+      <button class="pw-btn" onclick="checkPassword()">Unlock ✦</button>
+      <p class="pw-hint">Default password: <strong>hamnah2025</strong> (change in HTML)</p>
+    </div>
+  </div>
+
+  <!-- PERSONAL CONTENT (hidden until unlocked) -->
+  <div class="personal-content" id="personalContent">
+
+    <!-- Hero -->
+    <div class="personal-hero">
+      <h1>My <em>Family &amp; Story</em> 🌙</h1>
+      <p>A private window into the heart of who I am ✦</p>
+    </div>
+
+    <!-- Family Carousel -->
+    <div class="family-carousel-section">
+      <div class="family-carousel-inner">
+        <div class="section-header" style="margin-bottom:1.5rem">
+          <div class="section-label">My Beloved People</div>
+          <h2 class="section-title">Family ✦</h2>
+        </div>
+
+        <div class="family-carousel-tabs">
+          <button class="family-tab active" onclick="showFamilyPanel('myFamily', this)">💖 My Family</button>
+          <button class="family-tab" onclick="showFamilyPanel('grandParents', this)">🌙 Grand Parents</button>
+          <button class="family-tab" onclick="showFamilyPanel('chachiFamily', this)">🌸 Chachi Family</button>
+          <button class="family-tab" onclick="showFamilyPanel('nazeefaAunty', this)">✨ Nazeefa Aunty</button>
+          <button class="family-tab" onclick="showFamilyPanel('naafiChacha', this)">🌍 Naafi Chacha</button>
+        </div>
+
+        <!-- Panel: My Family -->
+        <div class="family-panel active" id="panel-myFamily">
+          <div class="family-card-big">
+            <div class="family-card-top">
+              <div class="family-photo-lg" onclick="triggerUpload(this)">
+                <span>📷</span><br><span style="font-size:0.65rem">Upload</span>
+                <input type="file" accept="image/*" onchange="previewPhoto(this)">
+              </div>
+              <div class="family-card-info">
+                <h3>My Family</h3>
+                <span class="relation-tag">Immediate Family</span>
+              </div>
+            </div>
+            <div class="family-card-text">
+              <p>My family is the centre of my universe. I was born in Los Angeles, California, and we moved to India when I was 4–5 years old. My roots are deeply in India, and I treasure every moment with my family.</p>
+              <p>🤍 <strong>Father</strong> — runs a business in India. My pillar of strength and my biggest inspiration.</p>
+              <p>🤍 <strong>Mother</strong> — a dedicated teacher who shaped who I am with her patience and love.</p>
+              <p>😄 <strong>Brother – Hammad Nabeel</strong> — Life with my brother is full of fun, laughter and the best kind of silly fights. I love him so much, even when we're quarrelling. Family fights with a sibling are honestly the best memories!</p>
+            </div>
+            <div class="family-members-row">
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Abba (Father)
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Amma (Mother)
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Hammad (Brother)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Grand Parents -->
+        <div class="family-panel" id="panel-grandParents">
+          <div class="family-card-big">
+            <div class="family-card-top">
+              <div class="family-photo-lg" onclick="triggerUpload(this)">
+                <span>📷</span><br><span style="font-size:0.65rem">Upload</span>
+                <input type="file" accept="image/*" onchange="previewPhoto(this)">
+              </div>
+              <div class="family-card-info">
+                <h3>My Grand Parents</h3>
+                <span class="relation-tag">Aami &amp; Aaba</span>
+              </div>
+            </div>
+            <div class="family-card-text">
+              <p>My grandparents are two of the most wonderful, loveable human beings I have ever known. They are my Aami and Aaba — the roots of our family tree.</p>
+              <p>🌙 <strong>Aami — Naseema Parveen</strong> — My Aami is not just my grandmother, she is my teacher of life. She taught me all the important teachings about Islam with so much love and patience. I carry her wisdom in my heart every single day. I am so proud to be her granddaughter.</p>
+              <p>🌙 <strong>Aaba — Md Basha</strong> — My Aaba is a man of warmth and quiet strength. His love for all of us is shown in everything he does. I feel so blessed to have him in my life.</p>
+            </div>
+            <div class="family-members-row">
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Aami – Naseema Parveen
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Aaba – Md Basha
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Chachi Family -->
+        <div class="family-panel" id="panel-chachiFamily">
+          <div class="family-card-big">
+            <div class="family-card-top">
+              <div class="family-photo-lg" onclick="triggerUpload(this)">
+                <span>📷</span><br><span style="font-size:0.65rem">Upload</span>
+                <input type="file" accept="image/*" onchange="previewPhoto(this)">
+              </div>
+              <div class="family-card-info">
+                <h3>Chachi Family</h3>
+                <span class="relation-tag">The 3 Musketeers &amp; More</span>
+              </div>
+            </div>
+            <div class="family-card-text">
+              <p>My Chachi's family holds such a special place in my heart. Growing up around my Chachi and my amazing sisters (cousins) has shaped me into who I am today.</p>
+              <p>🌸 My beautiful cousin sisters — <strong>Sumha Didi, Rabhiha Didi &amp; Fariha Didi</strong> — we call ourselves the <em>3 Musketeers</em> and honestly, that is exactly what we are! Together, we are unstoppable. I have learned so much from each of them — about life, friendship, sisterhood and resilience.</p>
+              <p>🌸 <strong>Chachi</strong> — a remarkable woman from whom I have learned countless life lessons. Her strength, warmth, and the love she has shown me means the world to me.</p>
+            </div>
+            <div class="family-members-row">
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Chachi
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Sumha Didi
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Rabhiha Didi
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Fariha Didi
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Nazeefa Aunty -->
+        <div class="family-panel" id="panel-nazeefaAunty">
+          <div class="family-card-big">
+            <div class="family-card-top">
+              <div class="family-photo-lg" onclick="triggerUpload(this)">
+                <span>📷</span><br><span style="font-size:0.65rem">Upload</span>
+                <input type="file" accept="image/*" onchange="previewPhoto(this)">
+              </div>
+              <div class="family-card-info">
+                <h3>Nazeefa Aunty's Family</h3>
+                <span class="relation-tag">The Fun Outing Family</span>
+              </div>
+            </div>
+            <div class="family-card-text">
+              <p>I love my Nazeefa Aunty very, very much. She is the definition of fun and joy — whenever our families get together, there is guaranteed laughter, adventure, and memories that last forever.</p>
+              <p>✨ Nazeefa Aunty and her family are what I call our <em>outing family</em> — whenever there is a get-together, we are always heading somewhere exciting together. Those moments of going out, exploring, and enjoying each other's company are some of my most treasured memories.</p>
+              <p>✨ Every gathering with them feels like a little celebration, and I am always looking forward to the next time we are all together!</p>
+            </div>
+            <div class="family-members-row">
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Nazeefa Aunty
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Naafi Chacha -->
+        <div class="family-panel" id="panel-naafiChacha">
+          <div class="family-card-big">
+            <div class="family-card-top">
+              <div class="family-photo-lg" onclick="triggerUpload(this)">
+                <span>📷</span><br><span style="font-size:0.65rem">Upload</span>
+                <input type="file" accept="image/*" onchange="previewPhoto(this)">
+              </div>
+              <div class="family-card-info">
+                <h3>Naafi Chacha's Family</h3>
+                <span class="relation-tag">Dubai Family 🌍</span>
+              </div>
+            </div>
+            <div class="family-card-text">
+              <p>My Naafi Chacha's family lives in Dubai, which means we don't get to see them as often as we'd like — but the distance only makes the time we do share even more precious and special.</p>
+              <p>💛 <strong>Little Amrah</strong> — my adorable small sister who is the most cutie, loveable little person. She holds such a huge piece of my heart! Even though we are far apart, my love for her grows every single day.</p>
+              <p>💛 Every time they visit India, the entire family comes alive with joy, games, laughter and the kind of fun that only happens when everyone you love is finally in the same room. Those visits are always far too short but absolutely unforgettable.</p>
+            </div>
+            <div class="family-members-row">
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Naafi Chacha
+              </div>
+              <div class="member-chip">
+                <div class="member-chip chip-photo" onclick="triggerUpload(this)">📷<input type="file" accept="image/*" onchange="previewPhoto(this)"></div>
+                Amrah (Little Sis) 💕
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bio / Personal Details -->
+    <div class="bio-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Personal Profile</div>
+          <h2 class="section-title">About Me ✦</h2>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon info-icon-pink">🎂</div>
+          <div>
+            <div class="info-label">Date of Birth</div>
+            <div class="info-value">May 2nd 🌸</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon info-icon-purple">🌍</div>
+          <div>
+            <div class="info-label">Origin &amp; Nationality</div>
+            <div class="info-value">Indian origin · US Citizen 🇺🇸 · Born in Los Angeles, California</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon info-icon-mint">🏫</div>
+          <div>
+            <div class="info-label">Education Journey</div>
+            <div class="info-value">Nursery in Ambur → Boaz School, Chennai → Hasnath School, Ambur</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon info-icon-peach">👨‍👩‍👧‍👦</div>
+          <div>
+            <div class="info-label">Family Background</div>
+            <div class="info-value">Family roots are from India. Father runs a business · Mother is a Teacher · Brother: Hammad Nabeel</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon info-icon-pink">💖</div>
+          <div>
+            <div class="info-label">Best Friend</div>
+            <div class="info-value">Fouziya — my forever person 🌸</div>
+          </div>
+        </div>
+
+        <!-- Personal Gallery -->
+        <div class="gallery-section">
+          <div class="section-header">
+            <div class="section-label">Private Gallery</div>
+            <h2 class="section-title">Personal Memories 🔒</h2>
+            <p class="gallery-subtitle">Your private photo collection — click to upload</p>
+          </div>
+          <div class="gallery-grid" id="privateGallery">
+            <!-- generated by JS -->
+          </div>
+          <div style="text-align:center;margin-top:1.25rem;">
+            <button class="add-gallery-btn" onclick="addGalleryItem('privateGallery')">＋ Add Photo</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end personalContent -->
+</div><!-- end personal page -->
+
+<!-- ══════════════════════════════════════════════
+     PASSION DETAIL PAGES
+══════════════════════════════════════════════ -->
+
+<!-- Music Production -->
+<div class="passion-detail-page" id="passion-music">
+  <div class="passion-hero" style="background:linear-gradient(135deg,#1A1A2E,#4A0E4E)">
+    <button class="back-btn" onclick="closePassion()">← Back</button>
+    <div class="passion-detail-icon">🎵</div>
+    <h1 class="passion-detail-title">Music Production</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:1rem">My biggest dream &amp; deepest calling</p>
+  </div>
+  <div class="passion-detail-body">
+    <p class="passion-detail-text">Music is not just something I love — it is who I am. From the very first time I heard a song that made my soul light up, I knew that music was my path. My dream is to become a <strong>professional music producer in Japan</strong>, creating J-Pop and other Japanese music that moves people's hearts.</p>
+    <p class="passion-detail-text">I have a deep passion for creating music — layering sounds, finding the perfect beat, building a world inside a song. Japan's music scene is vibrant and creative, and I want to be part of it, bringing my own unique perspective as someone who grew up between cultures — American, Indian, and deeply in love with Japanese culture.</p>
+    <div class="passion-detail-facts">
+      <div class="fact-card"><div class="fact-emoji">🌏</div><div class="fact-label">Dream Destination</div><div class="fact-value">Japan 🇯🇵</div></div>
+      <div class="fact-card"><div class="fact-emoji">🎹</div><div class="fact-label">Role</div><div class="fact-value">Music Producer</div></div>
+      <div class="fact-card"><div class="fact-emoji">🎌</div><div class="fact-label">Favourite Genre</div><div class="fact-value">J-Pop</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- J-Pop -->
+<div class="passion-detail-page" id="passion-jpop">
+  <div class="passion-hero" style="background:linear-gradient(135deg,#0F3460,#533483)">
+    <button class="back-btn" onclick="closePassion()">← Back</button>
+    <div class="passion-detail-icon">🎌</div>
+    <h1 class="passion-detail-title">J-Pop Love</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:1rem">The music that stole my heart</p>
+  </div>
+  <div class="passion-detail-body">
+    <p class="passion-detail-text">J-Pop — Japanese Pop — is my favourite music genre in the entire world. There is something magical about the way Japanese artists blend catchy melodies, heartfelt lyrics, and stunning production into a sound that is unlike anything else.</p>
+    <p class="passion-detail-text">From the sparkling energy of idol groups to the dreamy atmospheric production of indie J-Pop artists, I find myself endlessly inspired. J-Pop is what made me fall in love with Japan, and it is what motivates me to learn Japanese so I can one day be part of that world — not just as a listener, but as a creator.</p>
+    <div class="passion-detail-facts">
+      <div class="fact-card"><div class="fact-emoji">🎶</div><div class="fact-label">Genre</div><div class="fact-value">J-Pop</div></div>
+      <div class="fact-card"><div class="fact-emoji">🌸</div><div class="fact-label">Origin</div><div class="fact-value">Japan</div></div>
+      <div class="fact-card"><div class="fact-emoji">💫</div><div class="fact-label">Feeling</div><div class="fact-value">Pure Joy</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Japanese Language -->
+<div class="passion-detail-page" id="passion-japanese">
+  <div class="passion-hero" style="background:linear-gradient(135deg,#1A1A2E,#0F3460)">
+    <button class="back-btn" onclick="closePassion()">← Back</button>
+    <div class="passion-detail-icon">🗾</div>
+    <h1 class="passion-detail-title">Learning Japanese</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:1rem">日本語を勉強しています ✦</p>
+  </div>
+  <div class="passion-detail-body">
+    <p class="passion-detail-text">I am currently on a beautiful journey of learning the Japanese language. It is challenging, exciting and so rewarding all at once. Every new word and phrase feels like opening a door to a whole new world.</p>
+    <p class="passion-detail-text">Learning Japanese is not just about language for me — it is a step toward my dream. To become a music producer in Japan, I need to understand the culture, the nuance, and the language deeply. I am committed to this path, and every day I get a little closer to my goal. 頑張ります！(I will do my best!)</p>
+    <div class="passion-detail-facts">
+      <div class="fact-card"><div class="fact-emoji">📚</div><div class="fact-label">Status</div><div class="fact-value">Currently Learning</div></div>
+      <div class="fact-card"><div class="fact-emoji">🎯</div><div class="fact-label">Goal</div><div class="fact-value">Fluency for Japan</div></div>
+      <div class="fact-card"><div class="fact-emoji">✍️</div><div class="fact-label">Scripts</div><div class="fact-value">Hiragana · Katakana · Kanji</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Drawing -->
+<div class="passion-detail-page" id="passion-drawing">
+  <div class="passion-hero" style="background:linear-gradient(135deg,#7B2D8B,#C0392B)">
+    <button class="back-btn" onclick="closePassion()">← Back</button>
+    <div class="passion-detail-icon">🎨</div>
+    <h1 class="passion-detail-title">Drawing</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:1rem">My favourite hobby &amp; creative escape</p>
+  </div>
+  <div class="passion-detail-body">
+    <p class="passion-detail-text">Drawing is my favourite hobby and one of the ways I express myself most freely. When I pick up a pen or pencil and start creating, the world around me quiets down and I enter my own creative space.</p>
+    <p class="passion-detail-text">Whether I am sketching characters, doodling patterns, or illustrating ideas, drawing allows me to say things that words sometimes cannot. It is my personal art journal — a way to process feelings, tell stories, and simply enjoy the magic of creating something beautiful from nothing.</p>
+    <div class="passion-detail-facts">
+      <div class="fact-card"><div class="fact-emoji">✏️</div><div class="fact-label">Style</div><div class="fact-value">Illustration &amp; Sketching</div></div>
+      <div class="fact-card"><div class="fact-emoji">💭</div><div class="fact-label">Inspiration</div><div class="fact-value">Anime &amp; J-culture</div></div>
+      <div class="fact-card"><div class="fact-emoji">🖼️</div><div class="fact-label">Medium</div><div class="fact-value">Pen, Pencil &amp; Digital</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Travel -->
+<div class="passion-detail-page" id="passion-travel">
+  <div class="passion-hero" style="background:linear-gradient(135deg,#006994,#1ABC9C)">
+    <button class="back-btn" onclick="closePassion()">← Back</button>
+    <div class="passion-detail-icon">✈️</div>
+    <h1 class="passion-detail-title">Travel</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:1rem">Born to wander, built to explore</p>
+  </div>
+  <div class="passion-detail-body">
+    <p class="passion-detail-text">I love to travel. There is something deeply fulfilling about stepping into a new place, breathing different air, tasting new flavours, and experiencing how differently people around the world live their lives.</p>
+    <p class="passion-detail-text">My life has already taken me across oceans — from being born in Los Angeles, California, to growing up in India. Those early experiences of movement and discovery planted a seed of wanderlust in me that has only grown. One day, I want to travel to Japan, and eventually see as much of this beautiful world as I can.</p>
+    <div class="passion-detail-facts">
+      <div class="fact-card"><div class="fact-emoji">🗺️</div><div class="fact-label">Born In</div><div class="fact-value">Los Angeles, USA 🇺🇸</div></div>
+      <div class="fact-card"><div class="fact-emoji">🌏</div><div class="fact-label">Grew Up In</div><div class="fact-value">India 🇮🇳</div></div>
+      <div class="fact-card"><div class="fact-emoji">🎌</div><div class="fact-label">Dream Destination</div><div class="fact-value">Japan</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Reading -->
+<div class="passion-detail-page" id="passion-reading">
+  <div class="passion-hero" style="background:linear-gradient(135deg,#2C3E50,#8E44AD)">
+    <button class="back-btn" onclick="closePassion()">← Back</button>
+    <div class="passion-detail-icon">📖</div>
+    <h1 class="passion-detail-title">Reading Stories</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:1rem">Living a thousand lives through pages</p>
+  </div>
+  <div class="passion-detail-body">
+    <p class="passion-detail-text">I love to read stories. Books have a unique magic — they can take you anywhere in the world, or completely out of it, in just a few pages. Reading is how I travel when I cannot physically go somewhere, how I meet people I would never otherwise encounter, and how I understand the human experience on a deeper level.</p>
+    <p class="passion-detail-text">Stories inspire me — they fuel my imagination for drawing, songwriting ideas, and just understanding the world from many different angles. Whether it is an adventure, a romance, a mystery, or a fantasy world, I love losing myself in a great story.</p>
+    <div class="passion-detail-facts">
+      <div class="fact-card"><div class="fact-emoji">📚</div><div class="fact-label">Favourite Type</div><div class="fact-value">Stories &amp; Narratives</div></div>
+      <div class="fact-card"><div class="fact-emoji">🌙</div><div class="fact-label">Best Time to Read</div><div class="fact-value">Night-time</div></div>
+      <div class="fact-card"><div class="fact-emoji">💫</div><div class="fact-label">Why I Love It</div><div class="fact-value">Endless Imagination</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Made with 💖 for <span>Hamnah Nabeel</span> · Born in LA, Living in India, Dreaming of Japan 🎌</p>
+</footer>
+
+<script>
+// ── Page navigation ──
+let previousPage = 'public';
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.passion-detail-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  previousPage = name;
+  window.scrollTo(0, 0);
+}
+
+// ── Password ──
+function checkPassword() {
+  const pw = document.getElementById('pwInput').value;
+  const correct = 'hamnah2025'; // Change this password here
+  if (pw === correct) {
+    document.getElementById('passwordGate').style.display = 'none';
+    document.getElementById('personalContent').style.display = 'block';
+    window.scrollTo(0,0);
+  } else {
+    document.getElementById('pwError').style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+// ── Family panels ──
+function showFamilyPanel(id, btn) {
+  document.querySelectorAll('.family-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.family-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Passion detail pages ──
+function showPassion(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.passion-detail-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('passion-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function closePassion() {
+  document.querySelectorAll('.passion-detail-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-public').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── Photo upload helpers ──
+function triggerUpload(el) {
+  const input = el.querySelector('input[type="file"]');
+  if (input) input.click();
+}
+
+function previewPhoto(input) {
+  const parent = input.parentElement;
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    let img = parent.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      parent.appendChild(img);
+    }
+    img.src = e.target.result;
+    // Hide placeholder text
+    parent.querySelectorAll('span, div.photo-icon-big, div.gallery-add-icon').forEach(s => s.style.display = 'none');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── Public Carousel ──
+const publicCarouselData = [
+  { label: 'My World 🌸', color: 'linear-gradient(135deg,#FF6B9D,#9B59B6)' },
+  { label: 'Music Dreams 🎵', color: 'linear-gradient(135deg,#9B59B6,#5B86E5)' },
+  { label: 'Japan Dreams 🎌', color: 'linear-gradient(135deg,#1ABC9C,#0099F7)' },
+  { label: 'Art & Drawing 🎨', color: 'linear-gradient(135deg,#E91E63,#FF5722)' },
+  { label: 'Travel Tales ✈️', color: 'linear-gradient(135deg,#FF8C69,#FFD700)' },
+  { label: 'Story Time 📖', color: 'linear-gradient(135deg,#4A00E0,#8E2DE2)' },
+  { label: 'Add Photo 📷', isUpload: true, color: 'linear-gradient(135deg,#2C3E50,#4CA1AF)' },
+];
+
+let publicCarouselPos = 0;
+
+function buildPublicCarousel() {
+  const track = document.getElementById('publicCarousel');
+  publicCarouselData.forEach((item, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'carousel-slide';
+    slide.style.background = item.color;
+    if (item.isUpload) {
+      slide.innerHTML = `
+        <div class="carousel-slide-placeholder" style="position:relative;cursor:pointer">
+          <div class="photo-icon-big">📷</div>
+          <span>Click to Upload<br>Your Photo</span>
+          <input type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;" onchange="addCarouselPhoto(this)">
+        </div>`;
+    } else {
+      slide.innerHTML = `
+        <div class="carousel-slide-placeholder" style="position:relative;cursor:pointer">
+          <div class="photo-icon-big">🌸</div>
+          <span style="font-size:0.9rem;font-weight:600">${item.label}</span>
+          <input type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;" onchange="replaceCarouselPhoto(this, ${i})">
+        </div>
+        <div class="slide-caption">${item.label}</div>`;
+    }
+    track.appendChild(slide);
+  });
+}
+
+function addCarouselPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const track = document.getElementById('publicCarousel');
+    const newSlide = document.createElement('div');
+    newSlide.className = 'carousel-slide';
+    newSlide.innerHTML = `<img src="${e.target.result}" alt="Photo"><div class="slide-caption">My Memory ✦</div>`;
+    track.insertBefore(newSlide, track.lastElementChild);
+  };
+  reader.readAsDataURL(file);
+}
+
+function replaceCarouselPhoto(input, idx) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const parent = input.closest('.carousel-slide');
+    parent.innerHTML = `<img src="${e.target.result}" alt="Photo"><div class="slide-caption">${publicCarouselData[idx].label}</div>`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function slideCarousel(id, dir) {
+  const track = document.getElementById(id);
+  const slides = track.querySelectorAll('.carousel-slide');
+  const slideW = 236; // 220px + gap
+  const max = Math.max(0, slides.length - 3);
+  publicCarouselPos = Math.max(0, Math.min(max, publicCarouselPos + dir));
+  track.style.transform = `translateX(-${publicCarouselPos * slideW}px)`;
+}
+
+// ── Gallery helpers ──
+function buildGallery(containerId, count) {
+  const container = document.getElementById(containerId);
+  for (let i = 0; i < count; i++) addGalleryItem(containerId);
+}
+
+function addGalleryItem(containerId) {
+  const container = document.getElementById(containerId);
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
+  item.innerHTML = `
+    <div class="gallery-add-icon">📷</div>
+    <span>Upload Photo</span>
+    <input type="file" accept="image/*" onchange="previewPhoto(this)">`;
+  container.appendChild(item);
+}
+
+// ── Init ──
+buildPublicCarousel();
+buildGallery('publicGallery', 6);
+buildGallery('privateGallery', 6);
+</script>
+</body>
+</html>
